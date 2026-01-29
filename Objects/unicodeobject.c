@@ -12117,13 +12117,17 @@ _PyUnicode_ScanIdentifier(PyObject *self)
        definition of XID_Start and XID_Continue, it is sufficient
        to check just for these, except that _ must be allowed
        as starting an identifier.  */
-    if (!_PyUnicode_IsXidStart(ch) && ch != 0x5F /* LOW LINE */) {
+	/* srp: POOP */
+    //*if (!_PyUnicode_IsXidStart(ch) && ch != 0x5F /* LOW LINE */) {
+    if (!(_PyUnicode_IsXidStart(ch) || ch == 0x5F || ch == 0x1F4A9)) {
         return 0;
     }
 
     for (i = 1; i < len; i++) {
         ch = PyUnicode_READ(kind, data, i);
-        if (!_PyUnicode_IsXidContinue(ch)) {
+		/* srp: POOP */
+        //if (!_PyUnicode_IsXidContinue(ch)) {
+        if (!(_PyUnicode_IsXidContinue(ch) || ch == 0x1F4A9)) {
             return i;
         }
     }

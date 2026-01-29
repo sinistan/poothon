@@ -221,7 +221,9 @@ class InteractiveConsole(InteractiveInterpreter):
             sys.ps1
             delete_ps1_after = False
         except AttributeError:
-            sys.ps1 = ">>> "
+            # srp: POOP 1
+            #sys.ps1 = ">>> "
+            sys.ps1 = "💩💩💩 "
             delete_ps1_after = True
         try:
             sys.ps2
@@ -232,7 +234,9 @@ class InteractiveConsole(InteractiveInterpreter):
 
         cprt = 'Type "help", "copyright", "credits" or "license" for more information.'
         if banner is None:
-            self.write("Python %s on %s\n%s\n(%s)\n" %
+            # srp: POOP 1
+            #self.write("Python %s on %s\n%s\n(%s)\n" %
+            self.write("Poothon %s on %s\n%s\n(%s)\n" %
                        (sys.version, sys.platform, cprt,
                         self.__class__.__name__))
         elif banner:

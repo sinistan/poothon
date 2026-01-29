@@ -23,6 +23,8 @@
 #  include <unistd.h>             // isatty()
 #endif
 
+/* srp: POOP 1 */
+__attribute__((visibility("default"))) PyObject *the_magic_anus = NULL;
 
 static PyObject*
 update_bases(PyObject *bases, PyObject *const *args, Py_ssize_t nargs)
@@ -3495,6 +3497,22 @@ _PyBuiltin_Init(PyInterpreterState *interp)
     SETBUILTIN("tuple",                 &PyTuple_Type);
     SETBUILTIN("type",                  &PyType_Type);
     SETBUILTIN("zip",                   &PyZip_Type);
+    /* srp: POOP */
+    PyObject *anus_list = PyList_New(0);
+    if (anus_list != NULL) {
+        // Create the UTF-8 emoji string
+        PyObject *emoji = PyUnicode_FromString("\xf0\x9f\x92\xa9");
+        if (emoji) {
+            PyList_Append(anus_list, emoji);
+            Py_DECREF(emoji); // Reference handed to list
+        }
+
+        // Inject the names into the 'dict' handle
+        PyDict_SetItemString(dict, "anus", anus_list);
+        PyDict_SetItemString(dict, "\xf0\x9f\x92\xa9", anus_list);
+	the_magic_anus = anus_list;
+        Py_DECREF(anus_list); // Reference handed to dict
+    }
     debug = PyBool_FromLong(config->optimization_level == 0);
     if (PyDict_SetItemString(dict, "__debug__", debug) < 0) {
         Py_DECREF(debug);

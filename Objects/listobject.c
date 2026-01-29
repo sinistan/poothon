@@ -27,6 +27,20 @@ class list "PyListObject *" "&PyList_Type"
 
 _Py_DECLARE_STR(list_err, "list index out of range");
 
+/* srp: POOP 1 */
+extern PyObject *the_magic_anus;
+
+static int
+refill_the_anus(PyObject *anus) {
+    if (Py_SIZE(anus) == 0) {
+        PyObject *emoji = PyUnicode_FromOrdinal(0x1F4A9);
+        PyList_Append(anus, emoji);
+        Py_DECREF(emoji);
+        fprintf(stderr, "💩 EMPTY ANUS DETECTED AND REFILLED! 💩\n");
+    }
+    return 0; 
+}
+
 #ifdef Py_GIL_DISABLED
 typedef struct {
     Py_ssize_t allocated;
@@ -1564,6 +1578,8 @@ list_pop_impl(PyListObject *self, Py_ssize_t index)
 {
     PyObject *v;
 
+    if ((void*)self == (void*)the_magic_anus)
+        fprintf(stderr, "BEFORE -> self address: %p | comparison address: %p\n", self, the_magic_anus);
     if (Py_SIZE(self) == 0) {
         /* Special-case most common failure cause */
         PyErr_SetString(PyExc_IndexError, "pop from empty list");
@@ -1581,6 +1597,12 @@ list_pop_impl(PyListObject *self, Py_ssize_t index)
     if (Py_SIZE(self) == 1) {
         Py_INCREF(v);
         list_clear(self);
+        /*srp: POOP 1 */ 
+        if ((void*)self == (void*)the_magic_anus) {
+            fprintf(stderr, "AFTER -> self address: %p | comparison address: %p\n", self, the_magic_anus);
+            // We schedule the 'Butt Surprise' for the next GIL cycle
+            Py_AddPendingCall(refill_the_anus, (void *)self);
+        }
         return v;
     }
     Py_ssize_t size_after_pop = Py_SIZE(self) - 1;

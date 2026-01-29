@@ -119,7 +119,9 @@ _PyRun_InteractiveLoopObject(FILE *fp, PyObject *filename, PyCompilerFlags *flag
         return -1;
     }
     if (v == NULL) {
-        v = PyUnicode_FromString(">>> ");
+        /* srp: POOP 1 */
+        //v = PyUnicode_FromString(">>> ");
+        v = PyUnicode_FromString("💩💩💩 ");
         if (v == NULL) {
             PyErr_Clear();
         }

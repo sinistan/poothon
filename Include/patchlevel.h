@@ -27,7 +27,9 @@
 #define PY_RELEASE_SERIAL       5
 
 /* Version as a string */
-#define PY_VERSION              "3.15.0a5+"
+/* srp: POOP 1 */
+//#define PY_VERSION              "3.15.0a5+"
+#define PY_VERSION              "3.15.poop.1"
 /*--end constants--*/
 
 
